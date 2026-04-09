@@ -1,0 +1,12 @@
+﻿name: 'proyecto_final'
+version: '1.0.0'
+config-version: 2
+
+profile: 'tarea_pokemon'
+
+model-paths: ["models"]
+
+# Esta es la configuración global, sin jerarquías:
+models:
+  +enabled: true
+  +materialized: table

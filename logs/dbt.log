@@ -1,0 +1,1242 @@
+[0m01:26:02.587224 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C32BBE1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C32DD1BED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C32DD1BC50>]}
+
+
+============================== 01:26:02.592137 | 307564d1-5630-4203-8599-b1ec098cd88f ==============================
+[0m01:26:02.592137 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:26:02.592677 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt debug', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:26:02.619570 [info ] [MainThread]: dbt version: 1.11.7
+[0m01:26:02.619991 [info ] [MainThread]: python version: 3.13.12
+[0m01:26:02.620507 [info ] [MainThread]: python path: C:\Users\emwag\AppData\Local\Programs\Python\Python313\python.exe
+[0m01:26:02.620800 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m01:26:03.980448 [info ] [MainThread]: Using profiles dir at C:\Users\emwag\.dbt
+[0m01:26:03.981075 [info ] [MainThread]: Using profiles.yml file at C:\Users\emwag\.dbt\profiles.yml
+[0m01:26:03.981380 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\emwag\Desktop\proyecto_final\dbt_project.yml
+[0m01:26:03.983204 [info ] [MainThread]: adapter type: duckdb
+[0m01:26:03.983508 [info ] [MainThread]: adapter version: 1.10.1
+[0m01:26:04.071916 [info ] [MainThread]: Configuration:
+[0m01:26:04.072558 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m01:26:04.072939 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m01:26:04.073229 [info ] [MainThread]: Required dependencies:
+[0m01:26:04.073544 [debug] [MainThread]: Executing "git --help"
+[0m01:26:04.194545 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m01:26:04.194939 [debug] [MainThread]: STDERR: "b''"
+[0m01:26:04.195228 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m01:26:04.195612 [info ] [MainThread]: Connection:
+[0m01:26:04.195905 [info ] [MainThread]:   database: my_db
+[0m01:26:04.196235 [info ] [MainThread]:   schema: main
+[0m01:26:04.196588 [info ] [MainThread]:   path: md:my_db?motherduck_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmJ1cjY2NkBnbWFpbC5jb20iLCJtZFJlZ2lvbiI6ImF3cy11cy1lYXN0LTEiLCJzZXNzaW9uIjoibWFuYnVyNjY2LmdtYWlsLmNvbSIsInBhdCI6InNZMllBLV9rV1FRWk1UQ3daS3lvMkRrNWZLcmdBNXF0NUFqRTQwZmVwWXciLCJ1c2VySWQiOiIyYzAxNGEyMS1lYTc0LTRlMDEtYTNmNC05ZTdlZjEwNDg0ZGUiLCJpc3MiOiJtZF9wYXQiLCJyZWFkT25seSI6ZmFsc2UsInRva2VuVHlwZSI6InJlYWRfd3JpdGUiLCJpYXQiOjE3NzU2MjIwOTN9.CmU32xD4eR6Chpcwwx-apXH2C9kDAbFY5_K1MhK89mI
+[0m01:26:04.196928 [info ] [MainThread]:   config_options: None
+[0m01:26:04.197186 [info ] [MainThread]:   extensions: None
+[0m01:26:04.197657 [info ] [MainThread]:   settings: {}
+[0m01:26:04.197973 [info ] [MainThread]:   external_root: .
+[0m01:26:04.198199 [info ] [MainThread]:   use_credential_provider: None
+[0m01:26:04.198462 [info ] [MainThread]:   attach: None
+[0m01:26:04.198714 [info ] [MainThread]:   filesystems: None
+[0m01:26:04.198941 [info ] [MainThread]:   remote: None
+[0m01:26:04.199329 [info ] [MainThread]:   plugins: [{'module': 'motherduck', 'alias': None, 'config': None}]
+[0m01:26:04.199551 [info ] [MainThread]:   disable_transactions: False
+[0m01:26:04.199949 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:26:04.386844 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m01:26:04.475250 [debug] [MainThread]: Using duckdb connection "debug"
+[0m01:26:04.475565 [debug] [MainThread]: On debug: select 1 as id
+[0m01:26:04.475755 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m01:29:36.111421 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025394751010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025396893ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025396893C50>]}
+
+
+============================== 01:29:36.116190 | 989deb80-1db3-4b54-bde8-8e3d1d5f672a ==============================
+[0m01:29:36.116190 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:29:36.117033 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:29:36.304541 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '989deb80-1db3-4b54-bde8-8e3d1d5f672a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025394BF8FC0>]}
+[0m01:29:36.355028 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '989deb80-1db3-4b54-bde8-8e3d1d5f672a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000253969ECD10>]}
+[0m01:29:36.356772 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:29:36.543106 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:29:36.544254 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m01:29:36.544806 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '989deb80-1db3-4b54-bde8-8e3d1d5f672a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025380284850>]}
+[0m01:29:37.122255 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '989deb80-1db3-4b54-bde8-8e3d1d5f672a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002539574FD40>]}
+[0m01:29:37.145917 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:29:37.147871 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:29:37.165624 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '989deb80-1db3-4b54-bde8-8e3d1d5f672a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025380431470>]}
+[0m01:29:37.165983 [info ] [MainThread]: Found 474 macros
+[0m01:29:37.166424 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '989deb80-1db3-4b54-bde8-8e3d1d5f672a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025380363C70>]}
+[0m01:29:37.167517 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m01:29:37.168150 [debug] [MainThread]: Command end result
+[0m01:29:37.179905 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:29:37.181531 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:29:37.184029 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\emwag\Desktop\proyecto_final\target\run_results.json
+[0m01:29:37.184559 [debug] [MainThread]: Command `dbt run` succeeded at 01:29:37.184468 after 1.20 seconds
+[0m01:29:37.184799 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000253956A6BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002538039CAA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002538039CC00>]}
+[0m01:29:37.185044 [debug] [MainThread]: Flushing usage events
+[0m01:29:38.183792 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:30:57.491467 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029ADA301010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029ADC443ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029ADC443B10>]}
+
+
+============================== 01:30:57.494841 | 96dc68fd-353a-478d-9107-1c3f99ad8485 ==============================
+[0m01:30:57.494841 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:30:57.495398 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:30:57.672557 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '96dc68fd-353a-478d-9107-1c3f99ad8485', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029ADA7A8E90>]}
+[0m01:30:57.723290 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '96dc68fd-353a-478d-9107-1c3f99ad8485', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029ADC8F0D10>]}
+[0m01:30:57.725105 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:30:57.916785 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:30:57.965937 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m01:30:57.966287 [debug] [MainThread]: Partial parsing: added file: tarea_pokemon://models\pokemon_final.sql
+[0m01:30:58.147228 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '96dc68fd-353a-478d-9107-1c3f99ad8485', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029A80289350>]}
+[0m01:30:58.230240 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:30:58.231965 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:30:58.246570 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '96dc68fd-353a-478d-9107-1c3f99ad8485', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029ADACDD9A0>]}
+[0m01:30:58.246938 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:30:58.247315 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '96dc68fd-353a-478d-9107-1c3f99ad8485', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029A80071E10>]}
+[0m01:30:58.248921 [info ] [MainThread]: 
+[0m01:30:58.249362 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:30:58.249746 [info ] [MainThread]: 
+[0m01:30:58.250266 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:30:58.251238 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:30:58.299605 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:30:58.299914 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:30:58.300116 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:34:01.964874 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C627BC1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C629D03ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C629D03C50>]}
+
+
+============================== 01:34:01.969776 | 5e5640b0-44d7-4cbb-bb64-ae94ee0998e9 ==============================
+[0m01:34:01.969776 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:34:01.970662 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:34:02.133507 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '5e5640b0-44d7-4cbb-bb64-ae94ee0998e9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C628068FC0>]}
+[0m01:34:02.183311 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '5e5640b0-44d7-4cbb-bb64-ae94ee0998e9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C629E5CD10>]}
+[0m01:34:02.185076 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:34:02.380638 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:34:02.444835 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m01:34:02.445256 [debug] [MainThread]: Partial parsing: updated file: tarea_pokemon://models\pokemon_final.sql
+[0m01:34:02.627865 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '5e5640b0-44d7-4cbb-bb64-ae94ee0998e9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C600285250>]}
+[0m01:34:02.722471 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:34:02.724667 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:34:02.742553 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '5e5640b0-44d7-4cbb-bb64-ae94ee0998e9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C62859D9A0>]}
+[0m01:34:02.743543 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:34:02.744301 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '5e5640b0-44d7-4cbb-bb64-ae94ee0998e9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C600073770>]}
+[0m01:34:02.745625 [info ] [MainThread]: 
+[0m01:34:02.746082 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:34:02.746653 [info ] [MainThread]: 
+[0m01:34:02.747208 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:34:02.748112 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:34:02.808165 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:34:02.808514 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:34:02.808729 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:34:53.838376 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026DEC781010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026DEE8C3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026DEE8C3C50>]}
+
+
+============================== 01:34:53.843913 | e8bd3a21-cc1e-4939-967f-8819f434c611 ==============================
+[0m01:34:53.843913 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:34:53.844780 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt run --select pokemon_final', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:34:54.006498 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e8bd3a21-cc1e-4939-967f-8819f434c611', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026DECC28FC0>]}
+[0m01:34:54.052974 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e8bd3a21-cc1e-4939-967f-8819f434c611', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026DEEDECD10>]}
+[0m01:34:54.054689 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:34:54.227491 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:34:54.286351 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m01:34:54.287034 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m01:34:54.287219 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m01:34:54.306074 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e8bd3a21-cc1e-4939-967f-8819f434c611', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D80285550>]}
+[0m01:34:54.342777 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:34:54.344521 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:34:54.358560 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'e8bd3a21-cc1e-4939-967f-8819f434c611', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026DED1619A0>]}
+[0m01:34:54.358889 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:34:54.359505 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e8bd3a21-cc1e-4939-967f-8819f434c611', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000026D80446DD0>]}
+[0m01:34:54.360597 [info ] [MainThread]: 
+[0m01:34:54.360937 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:34:54.361360 [info ] [MainThread]: 
+[0m01:34:54.361961 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:34:54.362882 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:34:54.412727 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:34:54.413020 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:34:54.413264 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:36:54.373370 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CEF22D1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CEF4413ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CEF4413C50>]}
+
+
+============================== 01:36:54.376756 | d9beed99-207f-4bd6-a13b-7005ab40fc77 ==============================
+[0m01:36:54.376756 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:36:54.377395 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt run', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:36:54.594351 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd9beed99-207f-4bd6-a13b-7005ab40fc77', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CEF277CFC0>]}
+[0m01:36:54.645215 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd9beed99-207f-4bd6-a13b-7005ab40fc77', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CEF48C0D10>]}
+[0m01:36:54.647049 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:36:54.848333 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:36:54.891925 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m01:36:54.892526 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'd9beed99-207f-4bd6-a13b-7005ab40fc77', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CE80286F50>]}
+[0m01:36:55.603025 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd9beed99-207f-4bd6-a13b-7005ab40fc77', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CEF49185F0>]}
+[0m01:36:55.637925 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:36:55.639639 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:36:55.653845 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'd9beed99-207f-4bd6-a13b-7005ab40fc77', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CE80493A10>]}
+[0m01:36:55.654186 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:36:55.654634 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd9beed99-207f-4bd6-a13b-7005ab40fc77', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CE802E65B0>]}
+[0m01:36:55.656050 [info ] [MainThread]: 
+[0m01:36:55.656456 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:36:55.656750 [info ] [MainThread]: 
+[0m01:36:55.657183 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:36:55.658027 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:36:55.705194 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:36:55.705500 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:36:55.705692 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:37:34.214822 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019813F91010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000198160CBED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000198160CBC50>]}
+
+
+============================== 01:37:34.221400 | 3d63bea4-b63c-4445-8f2b-6c170ca68e73 ==============================
+[0m01:37:34.221400 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:37:34.222408 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt clean', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:37:34.312787 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '3d63bea4-b63c-4445-8f2b-6c170ca68e73', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019814438FC0>]}
+[0m01:37:34.334099 [debug] [MainThread]: Command `dbt clean` succeeded at 01:37:34.333988 after 0.27 seconds
+[0m01:37:34.334393 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019814F578A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019814F57BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001981614E850>]}
+[0m01:37:34.334650 [debug] [MainThread]: Flushing usage events
+[0m01:37:35.306395 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:37:47.718903 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC841D1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC8630BED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC8630BB10>]}
+
+
+============================== 01:37:47.722193 | 1897e1b4-61c4-4e8a-94ec-0dda067394ac ==============================
+[0m01:37:47.722193 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:37:47.722700 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt parse', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:37:47.890251 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '1897e1b4-61c4-4e8a-94ec-0dda067394ac', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC84678E90>]}
+[0m01:37:47.941639 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '1897e1b4-61c4-4e8a-94ec-0dda067394ac', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC867D0D10>]}
+[0m01:37:47.943466 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:37:48.126801 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:37:48.127523 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m01:37:48.127974 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '1897e1b4-61c4-4e8a-94ec-0dda067394ac', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC86AD4850>]}
+[0m01:37:48.839578 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '1897e1b4-61c4-4e8a-94ec-0dda067394ac', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC868289B0>]}
+[0m01:37:48.842497 [info ] [MainThread]: Performance info: C:\Users\emwag\Desktop\proyecto_final\target\perf_info.json
+[0m01:37:48.879210 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:37:48.880955 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:37:48.881521 [debug] [MainThread]: Command `dbt parse` succeeded at 01:37:48.881423 after 1.28 seconds
+[0m01:37:48.881770 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC862EBE70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC862EA6D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FC86BB3E10>]}
+[0m01:37:48.882013 [debug] [MainThread]: Flushing usage events
+[0m01:37:49.737397 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m01:38:05.492315 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E5DCB1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E5EE23ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E5EE23B10>]}
+
+
+============================== 01:38:05.495836 | dfd53d1e-d0c9-4474-92d1-2b0de0323437 ==============================
+[0m01:38:05.495836 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:38:05.496339 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'True', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'indirect_selection': 'eager', 'invocation_command': 'dbt --debug run', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:38:05.667961 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'dfd53d1e-d0c9-4474-92d1-2b0de0323437', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E5E158E90>]}
+[0m01:38:05.719842 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'dfd53d1e-d0c9-4474-92d1-2b0de0323437', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E5FF4CD10>]}
+[0m01:38:05.722067 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:38:05.888564 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:38:05.951214 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m01:38:05.951836 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m01:38:05.952141 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m01:38:05.969910 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'dfd53d1e-d0c9-4474-92d1-2b0de0323437', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E00285550>]}
+[0m01:38:06.009297 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:38:06.011356 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:38:06.026787 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'dfd53d1e-d0c9-4474-92d1-2b0de0323437', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E5E6919A0>]}
+[0m01:38:06.027357 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:38:06.027766 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'dfd53d1e-d0c9-4474-92d1-2b0de0323437', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023E0043ADD0>]}
+[0m01:38:06.029635 [info ] [MainThread]: 
+[0m01:38:06.029960 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:38:06.030215 [info ] [MainThread]: 
+[0m01:38:06.030597 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:38:06.031529 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:38:06.078925 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:38:06.079621 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:38:06.080097 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:40:40.712708 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D21601010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D23743ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D23743B10>]}
+
+
+============================== 01:40:40.715985 | 51e81770-f58d-47bd-a2d0-d65dfa1e93ae ==============================
+[0m01:40:40.715985 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:40:40.716452 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt run', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:40:40.902691 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '51e81770-f58d-47bd-a2d0-d65dfa1e93ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D21AA8E90>]}
+[0m01:40:40.954039 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '51e81770-f58d-47bd-a2d0-d65dfa1e93ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D2389CD10>]}
+[0m01:40:40.955756 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:40:41.121814 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:40:41.164676 [info ] [MainThread]: Unable to do partial parsing because profile has changed
+[0m01:40:41.165231 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '51e81770-f58d-47bd-a2d0-d65dfa1e93ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D00286F50>]}
+[0m01:40:41.908217 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '51e81770-f58d-47bd-a2d0-d65dfa1e93ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D238F85F0>]}
+[0m01:40:41.943352 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:40:41.945062 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:40:41.959801 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '51e81770-f58d-47bd-a2d0-d65dfa1e93ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D00493A10>]}
+[0m01:40:41.960152 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:40:41.960559 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '51e81770-f58d-47bd-a2d0-d65dfa1e93ae', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025D002F25B0>]}
+[0m01:40:41.961864 [info ] [MainThread]: 
+[0m01:40:41.962210 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:40:41.962521 [info ] [MainThread]: 
+[0m01:40:41.963071 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:40:41.964040 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:40:42.012085 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:40:42.012516 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:40:42.012748 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:46:37.253099 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C4DBC1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C4ED33ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C4ED33B10>]}
+
+
+============================== 01:46:37.256719 | 6a644c61-8644-4469-bef1-19b765379ea1 ==============================
+[0m01:46:37.256719 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:46:37.257235 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'invocation_command': 'dbt run', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:46:37.424923 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '6a644c61-8644-4469-bef1-19b765379ea1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C4E068E90>]}
+[0m01:46:37.473587 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '6a644c61-8644-4469-bef1-19b765379ea1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C4FE5D480>]}
+[0m01:46:37.475298 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:46:37.644440 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:46:37.686019 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m01:46:37.686725 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '6a644c61-8644-4469-bef1-19b765379ea1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C00286F50>]}
+[0m01:46:38.386480 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '6a644c61-8644-4469-bef1-19b765379ea1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C4FEBBC50>]}
+[0m01:46:38.424217 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:46:38.425883 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:46:38.439628 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '6a644c61-8644-4469-bef1-19b765379ea1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C00497E70>]}
+[0m01:46:38.439955 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:46:38.440449 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6a644c61-8644-4469-bef1-19b765379ea1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000021C002EAEA0>]}
+[0m01:46:38.441703 [info ] [MainThread]: 
+[0m01:46:38.442103 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:46:38.442533 [info ] [MainThread]: 
+[0m01:46:38.443051 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:46:38.443911 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:46:38.488521 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:46:38.488913 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:46:38.489181 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:48:19.345462 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F0B4A1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F0C613ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F0C613C50>]}
+
+
+============================== 01:48:19.349046 | 142362d5-d528-431e-aab4-a9a65a567779 ==============================
+[0m01:48:19.349046 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:48:19.349595 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'indirect_selection': 'eager', 'invocation_command': 'dbt run', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:48:19.516752 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '142362d5-d528-431e-aab4-a9a65a567779', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F0B948FC0>]}
+[0m01:48:19.566025 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '142362d5-d528-431e-aab4-a9a65a567779', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F0DACD480>]}
+[0m01:48:19.567769 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:48:19.728925 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:48:19.787978 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m01:48:19.788409 [debug] [MainThread]: Partial parsing: updated file: tarea_pokemon://models\pokemon_final.sql
+[0m01:48:19.955181 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '142362d5-d528-431e-aab4-a9a65a567779', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F00285150>]}
+[0m01:48:20.034689 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:48:20.036475 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:48:20.050264 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '142362d5-d528-431e-aab4-a9a65a567779', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F0BE7D9A0>]}
+[0m01:48:20.050569 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:48:20.051053 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '142362d5-d528-431e-aab4-a9a65a567779', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025F00073770>]}
+[0m01:48:20.052446 [info ] [MainThread]: 
+[0m01:48:20.052906 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:48:20.053350 [info ] [MainThread]: 
+[0m01:48:20.053817 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:48:20.054751 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:48:20.101131 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:48:20.101424 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:48:20.101615 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:52:45.666608 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220C9E41010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220CBF83ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220CBF83C50>]}
+
+
+============================== 01:52:45.670001 | ffa8d2b2-643a-487f-bdeb-0624136c6846 ==============================
+[0m01:52:45.670001 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:52:45.670631 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'invocation_command': 'dbt run --select pokemon_final', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:52:45.837404 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'ffa8d2b2-643a-487f-bdeb-0624136c6846', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220CA2E8FC0>]}
+[0m01:52:45.886642 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'ffa8d2b2-643a-487f-bdeb-0624136c6846', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220CC0DD480>]}
+[0m01:52:45.888754 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:52:46.051124 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:52:46.091828 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m01:52:46.092486 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'ffa8d2b2-643a-487f-bdeb-0624136c6846', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022080287050>]}
+[0m01:52:46.788120 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'ffa8d2b2-643a-487f-bdeb-0624136c6846', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220CC13E4E0>]}
+[0m01:52:46.823598 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:52:46.825210 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:52:46.839754 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'ffa8d2b2-643a-487f-bdeb-0624136c6846', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022080493AF0>]}
+[0m01:52:46.840099 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:52:46.840511 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ffa8d2b2-643a-487f-bdeb-0624136c6846', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220802CEEA0>]}
+[0m01:52:46.841669 [info ] [MainThread]: 
+[0m01:52:46.842050 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:52:46.842538 [info ] [MainThread]: 
+[0m01:52:46.843192 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:52:46.844116 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:52:46.889980 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:52:46.890308 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:52:46.890498 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:53:50.604798 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEF7971010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEF9AB3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEF9AB3C50>]}
+
+
+============================== 01:53:50.608512 | 2536a438-3ea2-444e-a3c0-125d1098e999 ==============================
+[0m01:53:50.608512 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:53:50.609106 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --full-refresh --select pokemon_final', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:53:50.778482 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2536a438-3ea2-444e-a3c0-125d1098e999', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEF7E18FC0>]}
+[0m01:53:50.826672 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2536a438-3ea2-444e-a3c0-125d1098e999', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEFA00D480>]}
+[0m01:53:50.828487 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:53:50.991796 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:53:51.053785 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m01:53:51.054091 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m01:53:51.054273 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m01:53:51.072102 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '2536a438-3ea2-444e-a3c0-125d1098e999', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE80285450>]}
+[0m01:53:51.108439 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:53:51.110050 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:53:51.122966 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '2536a438-3ea2-444e-a3c0-125d1098e999', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEF834D9A0>]}
+[0m01:53:51.123303 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:53:51.123776 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2536a438-3ea2-444e-a3c0-125d1098e999', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE802E3230>]}
+[0m01:53:51.125038 [info ] [MainThread]: 
+[0m01:53:51.125543 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:53:51.126032 [info ] [MainThread]: 
+[0m01:53:51.126599 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:53:51.127580 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:53:51.175998 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:53:51.176305 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:53:51.176560 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:55:10.615906 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C54C31010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C56D73ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C56D73B10>]}
+
+
+============================== 01:55:10.619205 | 4d7f5190-af2a-40ef-98cb-851ba2742541 ==============================
+[0m01:55:10.619205 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:55:10.619795 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:55:10.792675 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '4d7f5190-af2a-40ef-98cb-851ba2742541', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C550D8E90>]}
+[0m01:55:10.842862 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '4d7f5190-af2a-40ef-98cb-851ba2742541', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C5721D480>]}
+[0m01:55:10.844602 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:55:11.017495 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:55:11.060228 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m01:55:11.061279 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '4d7f5190-af2a-40ef-98cb-851ba2742541', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C00287050>]}
+[0m01:55:11.774268 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '4d7f5190-af2a-40ef-98cb-851ba2742541', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C5727A4E0>]}
+[0m01:55:11.808998 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:55:11.810738 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:55:11.824393 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '4d7f5190-af2a-40ef-98cb-851ba2742541', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C00493AF0>]}
+[0m01:55:11.824742 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:55:11.825257 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '4d7f5190-af2a-40ef-98cb-851ba2742541', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014C002EAEA0>]}
+[0m01:55:11.826543 [info ] [MainThread]: 
+[0m01:55:11.826974 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:55:11.827423 [info ] [MainThread]: 
+[0m01:55:11.828120 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:55:11.829101 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:55:11.878392 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:55:11.878718 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:55:11.878918 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:58:29.625069 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EAB241010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EAC3B3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EAC3B3C50>]}
+
+
+============================== 01:58:29.628290 | cd228524-5311-45d1-87e4-5ee773c79585 ==============================
+[0m01:58:29.628290 [info ] [MainThread]: Running with dbt=1.11.7
+[0m01:58:29.628807 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'invocation_command': 'dbt run', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m01:58:29.797651 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'cd228524-5311-45d1-87e4-5ee773c79585', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EAB6E8FC0>]}
+[0m01:58:29.846570 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'cd228524-5311-45d1-87e4-5ee773c79585', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EAD4E19D0>]}
+[0m01:58:29.848313 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m01:58:30.017566 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m01:58:30.076155 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m01:58:30.076518 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m01:58:30.076736 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m01:58:30.093287 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'cd228524-5311-45d1-87e4-5ee773c79585', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E80285350>]}
+[0m01:58:30.128722 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m01:58:30.130351 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m01:58:30.143993 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'cd228524-5311-45d1-87e4-5ee773c79585', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EABC1D9A0>]}
+[0m01:58:30.144321 [info ] [MainThread]: Found 1 model, 474 macros
+[0m01:58:30.145305 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'cd228524-5311-45d1-87e4-5ee773c79585', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E8036B150>]}
+[0m01:58:30.146594 [info ] [MainThread]: 
+[0m01:58:30.147105 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m01:58:30.147559 [info ] [MainThread]: 
+[0m01:58:30.148236 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m01:58:30.149065 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m01:58:30.198059 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m01:58:30.198357 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m01:58:30.198562 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:00:33.377539 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BDE6E21010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BDE8F63ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BDE8F63C50>]}
+
+
+============================== 02:00:33.380818 | 3db3fb37-3939-43e7-a407-0ad5bd320507 ==============================
+[0m02:00:33.380818 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:00:33.381332 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt run --full-refresh', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:00:33.547419 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '3db3fb37-3939-43e7-a407-0ad5bd320507', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BDE72C8FC0>]}
+[0m02:00:33.597758 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '3db3fb37-3939-43e7-a407-0ad5bd320507', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BDE942D9D0>]}
+[0m02:00:33.599471 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:00:33.777950 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:00:33.818130 [info ] [MainThread]: Unable to do partial parsing because a project dependency has been added
+[0m02:00:33.818644 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '3db3fb37-3939-43e7-a407-0ad5bd320507', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BD8028F050>]}
+[0m02:00:34.359614 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.proyecto_final
+[0m02:00:34.363349 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '3db3fb37-3939-43e7-a407-0ad5bd320507', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BDE948C9B0>]}
+[0m02:00:34.389680 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:00:34.391306 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:00:34.405680 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '3db3fb37-3939-43e7-a407-0ad5bd320507', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BD80112EB0>]}
+[0m02:00:34.406014 [info ] [MainThread]: Found 474 macros
+[0m02:00:34.406626 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '3db3fb37-3939-43e7-a407-0ad5bd320507', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BD80333C70>]}
+[0m02:00:34.407737 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m02:00:34.408418 [debug] [MainThread]: Command end result
+[0m02:00:34.419407 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:00:34.421266 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:00:34.423885 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\emwag\Desktop\proyecto_final\target\run_results.json
+[0m02:00:34.424455 [debug] [MainThread]: Command `dbt run` succeeded at 02:00:34.424365 after 1.16 seconds
+[0m02:00:34.424706 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BDE7D76BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BD803CB120>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BD803CB280>]}
+[0m02:00:34.424954 [debug] [MainThread]: Flushing usage events
+[0m02:00:35.355355 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:01:33.706395 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002260DCA1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002260EE13ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002260EE13C50>]}
+
+
+============================== 02:01:33.709707 | 0baabecf-7e71-45fe-9d29-c0354a01534c ==============================
+[0m02:01:33.709707 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:01:33.710394 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'invocation_command': 'dbt run --full-refresh', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:01:33.882524 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '0baabecf-7e71-45fe-9d29-c0354a01534c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002260E148FC0>]}
+[0m02:01:33.930251 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '0baabecf-7e71-45fe-9d29-c0354a01534c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002261033D9D0>]}
+[0m02:01:33.931998 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:01:34.096280 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:01:34.143957 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m02:01:34.144359 [debug] [MainThread]: Partial parsing: added file: proyecto_final://models\pokemon_final.sql
+[0m02:01:34.321252 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '0baabecf-7e71-45fe-9d29-c0354a01534c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022600290950>]}
+[0m02:01:34.402193 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:01:34.403883 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:01:34.417155 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '0baabecf-7e71-45fe-9d29-c0354a01534c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002260E67D9A0>]}
+[0m02:01:34.417537 [info ] [MainThread]: Found 1 model, 474 macros
+[0m02:01:34.418053 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '0baabecf-7e71-45fe-9d29-c0354a01534c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022600075C50>]}
+[0m02:01:34.419444 [info ] [MainThread]: 
+[0m02:01:34.419921 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:01:34.420261 [info ] [MainThread]: 
+[0m02:01:34.420835 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:01:34.421721 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:01:34.468279 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:01:34.468598 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:01:34.468792 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:02:36.279064 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002315F911010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023161A53ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023161A53C50>]}
+
+
+============================== 02:02:36.282335 | 7041d20e-4ee8-45bd-bdf9-6028b9b47bca ==============================
+[0m02:02:36.282335 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:02:36.282916 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt run --full-refresh', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:02:36.454366 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7041d20e-4ee8-45bd-bdf9-6028b9b47bca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002315FDB8FC0>]}
+[0m02:02:36.504190 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7041d20e-4ee8-45bd-bdf9-6028b9b47bca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023161BAD9D0>]}
+[0m02:02:36.505919 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:02:36.664922 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:02:36.726385 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m02:02:36.726762 [debug] [MainThread]: Partial parsing: added file: proyecto_final://models\test.sql
+[0m02:02:36.899873 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7041d20e-4ee8-45bd-bdf9-6028b9b47bca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023100288950>]}
+[0m02:02:36.982191 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:02:36.983910 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:02:36.997687 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7041d20e-4ee8-45bd-bdf9-6028b9b47bca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000231602ED9A0>]}
+[0m02:02:36.998078 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:02:36.998630 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7041d20e-4ee8-45bd-bdf9-6028b9b47bca', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023100077690>]}
+[0m02:02:37.000012 [info ] [MainThread]: 
+[0m02:02:37.000559 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:02:37.000994 [info ] [MainThread]: 
+[0m02:02:37.001495 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:02:37.005018 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:02:37.050968 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:02:37.051264 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:02:37.051460 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:04:04.491000 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F29D1B1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F29F2F3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F29F2F3B10>]}
+
+
+============================== 02:04:04.494192 | 1407ea5c-384b-4736-9fd8-148e3730cffd ==============================
+[0m02:04:04.494192 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:04:04.494781 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt run --target dev', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:04:04.659930 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '1407ea5c-384b-4736-9fd8-148e3730cffd', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F29D658E90>]}
+[0m02:04:04.709770 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '1407ea5c-384b-4736-9fd8-148e3730cffd', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F29F7EDAE0>]}
+[0m02:04:04.711485 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:04:04.876867 [debug] [MainThread]: checksum: 43d3ee4091828e47da7b765b05e9864ce6be6109b7e4d3c262d6422617efc4a1, vars: {}, profile: , target: dev, version: 1.11.7
+[0m02:04:04.916821 [info ] [MainThread]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m02:04:04.917458 [debug] [MainThread]: previous checksum: 43d3ee4091828e47da7b765b05e9864ce6be6109b7e4d3c262d6422617efc4a1, current checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775
+[0m02:04:04.917678 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m02:04:04.918161 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '1407ea5c-384b-4736-9fd8-148e3730cffd', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F280287050>]}
+[0m02:04:05.609456 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '1407ea5c-384b-4736-9fd8-148e3730cffd', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F29F84A3F0>]}
+[0m02:04:05.645369 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:04:05.647114 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:04:05.660858 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '1407ea5c-384b-4736-9fd8-148e3730cffd', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F280497BD0>]}
+[0m02:04:05.661211 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:04:05.661800 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '1407ea5c-384b-4736-9fd8-148e3730cffd', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F2802F2EA0>]}
+[0m02:04:05.663147 [info ] [MainThread]: 
+[0m02:04:05.663605 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:04:05.663891 [info ] [MainThread]: 
+[0m02:04:05.664645 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:04:05.668411 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:04:05.714981 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:04:05.715316 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:04:05.715507 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:05:13.381242 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF13C1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF3503ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF3503C50>]}
+
+
+============================== 02:05:13.385537 | 9259d9ae-7175-4684-a3aa-415a53e68dd0 ==============================
+[0m02:05:13.385537 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:05:13.386064 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt run --target dev', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:05:13.554196 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '9259d9ae-7175-4684-a3aa-415a53e68dd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF1868FC0>]}
+[0m02:05:13.603684 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '9259d9ae-7175-4684-a3aa-415a53e68dd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF3661AE0>]}
+[0m02:05:13.605513 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:05:13.771465 [debug] [MainThread]: checksum: 43d3ee4091828e47da7b765b05e9864ce6be6109b7e4d3c262d6422617efc4a1, vars: {}, profile: , target: dev, version: 1.11.7
+[0m02:05:13.816762 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m02:05:13.817277 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '9259d9ae-7175-4684-a3aa-415a53e68dd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001EC80287050>]}
+[0m02:05:13.823624 [error] [MainThread]: Encountered an error:
+Parsing Error
+  The schema file at .\dbt_project.yml is invalid because the value of 'models' is not a list
+[0m02:05:13.824397 [debug] [MainThread]: Command `dbt run` failed at 02:05:13.824293 after 0.57 seconds
+[0m02:05:13.824667 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF23BF5C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF23BFA70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001ECF34DBE70>]}
+[0m02:05:13.824914 [debug] [MainThread]: Flushing usage events
+[0m02:05:14.740018 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:08:36.532342 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022CC5E51010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022CC6FBBED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022CC6FBBC50>]}
+
+
+============================== 02:08:36.535643 | 70ddb1c9-77ae-444d-b032-d9e598b355ac ==============================
+[0m02:08:36.535643 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:08:36.536239 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt clean', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:08:36.625731 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '70ddb1c9-77ae-444d-b032-d9e598b355ac', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022CC62F8FC0>]}
+[0m02:08:36.654640 [debug] [MainThread]: Command `dbt clean` succeeded at 02:08:36.654534 after 0.25 seconds
+[0m02:08:36.654912 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022CC6E179B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022CC6E17BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022CC703E850>]}
+[0m02:08:36.655164 [debug] [MainThread]: Flushing usage events
+[0m02:08:37.587862 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:08:39.196797 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EDFE41010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EE0FB3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EE0FB3B10>]}
+
+
+============================== 02:08:39.200396 | a18e01a7-7d50-4321-9d30-5edc5c68ce23 ==============================
+[0m02:08:39.200396 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:08:39.200984 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:08:39.370060 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'a18e01a7-7d50-4321-9d30-5edc5c68ce23', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EE02E8E90>]}
+[0m02:08:39.417877 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'a18e01a7-7d50-4321-9d30-5edc5c68ce23', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EE24319D0>]}
+[0m02:08:39.419615 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:08:39.585056 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:08:39.585786 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m02:08:39.586215 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'a18e01a7-7d50-4321-9d30-5edc5c68ce23', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E80288250>]}
+[0m02:08:40.302559 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'a18e01a7-7d50-4321-9d30-5edc5c68ce23', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020EE24889B0>]}
+[0m02:08:40.338891 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:08:40.350288 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:08:40.364691 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'a18e01a7-7d50-4321-9d30-5edc5c68ce23', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E80107850>]}
+[0m02:08:40.365087 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:08:40.365543 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a18e01a7-7d50-4321-9d30-5edc5c68ce23', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020E80314870>]}
+[0m02:08:40.367057 [info ] [MainThread]: 
+[0m02:08:40.367570 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:08:40.367939 [info ] [MainThread]: 
+[0m02:08:40.368570 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:08:40.372494 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:08:40.420981 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:08:40.421286 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:08:40.421506 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:10:20.042921 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08CF11010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08E083ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08E083B10>]}
+
+
+============================== 02:10:20.047411 | 2051b4a2-2efa-4592-b857-e71108c15106 ==============================
+[0m02:10:20.047411 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:10:20.048288 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt ls', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:10:20.213570 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2051b4a2-2efa-4592-b857-e71108c15106', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08D3BCE90>]}
+[0m02:10:20.264197 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2051b4a2-2efa-4592-b857-e71108c15106', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08F4F5AE0>]}
+[0m02:10:20.265815 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:10:20.433800 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:10:20.493018 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m02:10:20.493286 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m02:10:20.493451 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m02:10:20.509543 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '2051b4a2-2efa-4592-b857-e71108c15106', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F080290950>]}
+[0m02:10:20.546509 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:10:20.548201 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:10:20.560118 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '2051b4a2-2efa-4592-b857-e71108c15106', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08F559A90>]}
+[0m02:10:20.560430 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:10:20.560892 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2051b4a2-2efa-4592-b857-e71108c15106', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08036A0B0>]}
+[0m02:10:20.561655 [info ] [MainThread]: proyecto_final.pokemon_final
+[0m02:10:20.562067 [info ] [MainThread]: proyecto_final.test
+[0m02:10:20.562770 [debug] [MainThread]: Command `dbt ls` succeeded at 02:10:20.562679 after 0.64 seconds
+[0m02:10:20.563055 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F080453380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08DE66BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002F08036EE10>]}
+[0m02:10:20.563289 [debug] [MainThread]: Flushing usage events
+[0m02:10:21.515627 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:10:48.573464 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7B4061010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7B61A3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7B61A3C50>]}
+
+
+============================== 02:10:48.576862 | 6df45696-8e95-4349-bc95-78ec8c6c8380 ==============================
+[0m02:10:48.576862 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:10:48.577465 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt compile', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:10:48.748432 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '6df45696-8e95-4349-bc95-78ec8c6c8380', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7B4508FC0>]}
+[0m02:10:48.800144 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '6df45696-8e95-4349-bc95-78ec8c6c8380', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7B66DD9D0>]}
+[0m02:10:48.801940 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:10:48.970510 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:10:49.032814 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m02:10:49.033247 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m02:10:49.033458 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m02:10:49.050903 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '6df45696-8e95-4349-bc95-78ec8c6c8380', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F780288950>]}
+[0m02:10:49.087725 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:10:49.089473 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:10:49.102897 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '6df45696-8e95-4349-bc95-78ec8c6c8380', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7B6739A90>]}
+[0m02:10:49.103445 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:10:49.103883 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '6df45696-8e95-4349-bc95-78ec8c6c8380', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7804357F0>]}
+[0m02:10:49.105697 [info ] [MainThread]: 
+[0m02:10:49.106128 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:10:49.106562 [info ] [MainThread]: 
+[0m02:10:49.107074 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:10:49.111263 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db_main'
+[0m02:10:49.161113 [debug] [ThreadPool]: Using duckdb connection "list_my_db_main"
+[0m02:10:49.161484 [debug] [ThreadPool]: On list_my_db_main: BEGIN
+[0m02:10:49.161690 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:13:03.306817 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019163B51010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019164CC3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019164CC3C50>]}
+
+
+============================== 02:13:03.310723 | f295d88d-74f8-467a-bce6-913c3da9907c ==============================
+[0m02:13:03.310723 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:13:03.311230 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --target dev', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:13:03.474412 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'f295d88d-74f8-467a-bce6-913c3da9907c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019163FF8FC0>]}
+[0m02:13:03.524847 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'f295d88d-74f8-467a-bce6-913c3da9907c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001916619DAE0>]}
+[0m02:13:03.526564 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:13:03.708107 [debug] [MainThread]: checksum: 43d3ee4091828e47da7b765b05e9864ce6be6109b7e4d3c262d6422617efc4a1, vars: {}, profile: , target: dev, version: 1.11.7
+[0m02:13:03.748165 [info ] [MainThread]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m02:13:03.748785 [debug] [MainThread]: previous checksum: 43d3ee4091828e47da7b765b05e9864ce6be6109b7e4d3c262d6422617efc4a1, current checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775
+[0m02:13:03.749091 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m02:13:03.749529 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'f295d88d-74f8-467a-bce6-913c3da9907c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019100287050>]}
+[0m02:13:04.448831 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.proyecto_final.models
+[0m02:13:04.452375 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'f295d88d-74f8-467a-bce6-913c3da9907c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000191661FA3F0>]}
+[0m02:13:04.487115 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:13:04.488938 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:13:04.503116 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'f295d88d-74f8-467a-bce6-913c3da9907c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019100497CB0>]}
+[0m02:13:04.503508 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:13:04.504165 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f295d88d-74f8-467a-bce6-913c3da9907c', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000191002CEEA0>]}
+[0m02:13:04.505608 [info ] [MainThread]: 
+[0m02:13:04.506164 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:13:04.506619 [info ] [MainThread]: 
+[0m02:13:04.507101 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:13:04.510691 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:13:04.555262 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:13:04.555567 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:13:04.555763 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:14:04.133935 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012FDCF11010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012FDF04BED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012FDF04BC50>]}
+
+
+============================== 02:14:04.137239 | 99275031-dfe0-4d84-b508-7dafeac44c01 ==============================
+[0m02:14:04.137239 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:14:04.137975 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt clean', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:14:04.230014 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '99275031-dfe0-4d84-b508-7dafeac44c01', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012FDD3B8FC0>]}
+[0m02:14:04.258678 [debug] [MainThread]: Command `dbt clean` succeeded at 02:14:04.258497 after 0.24 seconds
+[0m02:14:04.258991 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012FDDED79B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012FDDED7BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000012FDF0CE850>]}
+[0m02:14:04.259244 [debug] [MainThread]: Flushing usage events
+[0m02:14:05.235029 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:14:06.836493 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7871E1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F789323ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F789323B10>]}
+
+
+============================== 02:14:06.840889 | 7a842ea7-669c-4940-94e4-05d800c38085 ==============================
+[0m02:14:06.840889 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:14:06.841622 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --select pokemon_final', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:14:07.002988 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7a842ea7-669c-4940-94e4-05d800c38085', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F787688E90>]}
+[0m02:14:07.051941 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7a842ea7-669c-4940-94e4-05d800c38085', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7894819D0>]}
+[0m02:14:07.053643 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:14:07.224455 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:14:07.225254 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m02:14:07.225717 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '7a842ea7-669c-4940-94e4-05d800c38085', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F780284250>]}
+[0m02:14:07.932232 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7a842ea7-669c-4940-94e4-05d800c38085', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F7894D89B0>]}
+[0m02:14:07.967724 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:14:07.970390 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:14:07.984864 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7a842ea7-669c-4940-94e4-05d800c38085', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F780113850>]}
+[0m02:14:07.985299 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:14:07.985730 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7a842ea7-669c-4940-94e4-05d800c38085', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F780314870>]}
+[0m02:14:07.987099 [info ] [MainThread]: 
+[0m02:14:07.987634 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:14:07.988055 [info ] [MainThread]: 
+[0m02:14:07.988673 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:14:07.989580 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:14:08.040715 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:14:08.041014 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:14:08.041329 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:16:19.000065 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029E87BA1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029E89CDBED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029E89CDBC50>]}
+
+
+============================== 02:16:19.003603 | 81015ddc-c360-4d91-b559-5109810b79a0 ==============================
+[0m02:16:19.003603 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:16:19.004796 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt debug', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:16:19.015815 [info ] [MainThread]: dbt version: 1.11.7
+[0m02:16:19.016324 [info ] [MainThread]: python version: 3.13.12
+[0m02:16:19.016839 [info ] [MainThread]: python path: C:\Users\emwag\AppData\Local\Programs\Python\Python313\python.exe
+[0m02:16:19.017116 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m02:16:19.098695 [info ] [MainThread]: Using profiles dir at C:\Users\emwag\.dbt
+[0m02:16:19.099370 [info ] [MainThread]: Using profiles.yml file at C:\Users\emwag\.dbt\profiles.yml
+[0m02:16:19.099713 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\emwag\Desktop\proyecto_final\dbt_project.yml
+[0m02:16:19.101279 [info ] [MainThread]: adapter type: duckdb
+[0m02:16:19.101717 [info ] [MainThread]: adapter version: 1.10.1
+[0m02:16:19.179098 [info ] [MainThread]: Configuration:
+[0m02:16:19.179602 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m02:16:19.179995 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m02:16:19.180368 [info ] [MainThread]: Required dependencies:
+[0m02:16:19.180812 [debug] [MainThread]: Executing "git --help"
+[0m02:16:19.222102 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m02:16:19.222507 [debug] [MainThread]: STDERR: "b''"
+[0m02:16:19.222830 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m02:16:19.223298 [info ] [MainThread]: Connection:
+[0m02:16:19.223583 [info ] [MainThread]:   database: my_db
+[0m02:16:19.223806 [info ] [MainThread]:   schema: main
+[0m02:16:19.224135 [info ] [MainThread]:   path: md:my_db?motherduck_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmJ1cjY2NkBnbWFpbC5jb20iLCJtZFJlZ2lvbiI6ImF3cy11cy1lYXN0LTEiLCJzZXNzaW9uIjoibWFuYnVyNjY2LmdtYWlsLmNvbSIsInBhdCI6Ink4c3YtYm1Gd0diY1JmVWFhQS16RW1hMVduUkdmVFBuaGUwZFp4ZFllMDAiLCJ1c2VySWQiOiIyYzAxNGEyMS1lYTc0LTRlMDEtYTNmNC05ZTdlZjEwNDg0ZGUiLCJpc3MiOiJtZF9wYXQiLCJyZWFkT25seSI6ZmFsc2UsInRva2VuVHlwZSI6InJlYWRfd3JpdGUiLCJpYXQiOjE3NzU2MjMyMDJ9.7En_K2u-HSKi8exkaLG5vHI--WBxfLhmG_ClF7v2sDo
+[0m02:16:19.224595 [info ] [MainThread]:   config_options: None
+[0m02:16:19.224943 [info ] [MainThread]:   extensions: None
+[0m02:16:19.225307 [info ] [MainThread]:   settings: {}
+[0m02:16:19.225684 [info ] [MainThread]:   external_root: .
+[0m02:16:19.226052 [info ] [MainThread]:   use_credential_provider: None
+[0m02:16:19.226418 [info ] [MainThread]:   attach: None
+[0m02:16:19.226781 [info ] [MainThread]:   filesystems: None
+[0m02:16:19.227150 [info ] [MainThread]:   remote: None
+[0m02:16:19.227461 [info ] [MainThread]:   plugins: [{'module': 'motherduck', 'alias': None, 'config': None}]
+[0m02:16:19.227780 [info ] [MainThread]:   disable_transactions: False
+[0m02:16:19.228230 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:16:19.394014 [debug] [MainThread]: Acquiring new duckdb connection 'debug'
+[0m02:16:19.435545 [debug] [MainThread]: Using duckdb connection "debug"
+[0m02:16:19.435828 [debug] [MainThread]: On debug: select 1 as id
+[0m02:16:19.436005 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m02:16:40.052796 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013ED3C11010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013ED5D53ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013ED5D53C50>]}
+
+
+============================== 02:16:40.056026 | feabf8eb-d108-45ee-9943-910f170a2354 ==============================
+[0m02:16:40.056026 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:16:40.056811 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --select resultado_final --full-refresh', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:16:40.227034 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'feabf8eb-d108-45ee-9943-910f170a2354', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013ED40B8FC0>]}
+[0m02:16:40.277378 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'feabf8eb-d108-45ee-9943-910f170a2354', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013ED627D9D0>]}
+[0m02:16:40.281214 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:16:40.450510 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:16:40.513340 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m02:16:40.513627 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m02:16:40.513803 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m02:16:40.530354 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'feabf8eb-d108-45ee-9943-910f170a2354', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013E80290C50>]}
+[0m02:16:40.567443 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:16:40.569060 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:16:40.582508 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'feabf8eb-d108-45ee-9943-910f170a2354', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013ED45ED9A0>]}
+[0m02:16:40.582844 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:16:40.583319 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'feabf8eb-d108-45ee-9943-910f170a2354', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013E8043E5F0>]}
+[0m02:16:40.583964 [warn ] [MainThread]: The selection criterion 'resultado_final' does not match any enabled nodes
+[0m02:16:40.585198 [warn ] [MainThread]: Nothing to do. Try checking your model configs and model specification args
+[0m02:16:40.587041 [debug] [MainThread]: Command end result
+[0m02:16:40.599347 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:16:40.601223 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:16:40.603767 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\emwag\Desktop\proyecto_final\target\run_results.json
+[0m02:16:40.604329 [debug] [MainThread]: Command `dbt run` succeeded at 02:16:40.604239 after 0.76 seconds
+[0m02:16:40.604573 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013E804525B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013ED4B66BD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013E80478590>]}
+[0m02:16:40.604844 [debug] [MainThread]: Flushing usage events
+[0m02:16:41.516741 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:18:07.096374 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC3E7B1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC408F3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC408F3C50>]}
+
+
+============================== 02:18:07.100622 | 17c95602-af50-4fa9-85db-d86c67e633c0 ==============================
+[0m02:18:07.100622 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:18:07.101338 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'invocation_command': 'dbt run', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:18:07.277228 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '17c95602-af50-4fa9-85db-d86c67e633c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC3EC58FC0>]}
+[0m02:18:07.325208 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '17c95602-af50-4fa9-85db-d86c67e633c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC40A4D9D0>]}
+[0m02:18:07.326895 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:18:07.497308 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:18:07.540322 [info ] [MainThread]: Unable to do partial parsing because a project config has changed
+[0m02:18:07.540981 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '17c95602-af50-4fa9-85db-d86c67e633c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC0028F050>]}
+[0m02:18:08.223742 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '17c95602-af50-4fa9-85db-d86c67e633c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC40AAA5D0>]}
+[0m02:18:08.262322 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:18:08.264222 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:18:08.281602 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '17c95602-af50-4fa9-85db-d86c67e633c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC00493BD0>]}
+[0m02:18:08.281974 [info ] [MainThread]: Found 2 models, 474 macros
+[0m02:18:08.282378 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '17c95602-af50-4fa9-85db-d86c67e633c0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AC002EE680>]}
+[0m02:18:08.283640 [info ] [MainThread]: 
+[0m02:18:08.284103 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:18:08.284443 [info ] [MainThread]: 
+[0m02:18:08.284897 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:18:08.288515 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:18:08.336534 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:18:08.337072 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:18:08.337326 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:18:57.825986 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F22501010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F24643ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F24643C50>]}
+
+
+============================== 02:18:57.829156 | 614e66cc-b0d0-4f55-86eb-996b43a8cdaf ==============================
+[0m02:18:57.829156 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:18:57.829698 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'invocation_command': 'dbt show --inline SELECT p.id, p.name, p.height, p.weight, m.id_relacion FROM my_db.main.pokemon p LEFT JOIN my_db.main.mis_datos_extra m ON p.id = m.id_relacion', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:18:57.994305 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '614e66cc-b0d0-4f55-86eb-996b43a8cdaf', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F229A8FC0>]}
+[0m02:18:58.041686 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '614e66cc-b0d0-4f55-86eb-996b43a8cdaf', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F24B9D9D0>]}
+[0m02:18:58.057509 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:18:58.224071 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:18:58.286614 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m02:18:58.286900 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m02:18:58.287079 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m02:18:58.304964 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '614e66cc-b0d0-4f55-86eb-996b43a8cdaf', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F00340650>]}
+[0m02:18:58.339535 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:18:58.341121 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:18:58.442499 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '614e66cc-b0d0-4f55-86eb-996b43a8cdaf', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F001E3E30>]}
+[0m02:18:58.442885 [info ] [MainThread]: Found 2 models, 1 sql operation, 474 macros
+[0m02:18:58.443431 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '614e66cc-b0d0-4f55-86eb-996b43a8cdaf', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027F0050FD90>]}
+[0m02:18:58.444735 [info ] [MainThread]: 
+[0m02:18:58.445198 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:18:58.445588 [info ] [MainThread]: 
+[0m02:18:58.446129 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:18:58.449865 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db_main'
+[0m02:18:58.543417 [debug] [ThreadPool]: Using duckdb connection "list_my_db_main"
+[0m02:18:58.543696 [debug] [ThreadPool]: On list_my_db_main: BEGIN
+[0m02:18:58.543882 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:20:59.693949 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029BD6381010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029BD84C3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029BD84C3B10>]}
+
+
+============================== 02:20:59.697328 | ecc5a731-7c61-4ee0-a8c6-0647fd8435a4 ==============================
+[0m02:20:59.697328 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:20:59.697950 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt show --inline SELECT * FROM my_db.main.mis_datos_extra LIMIT 1', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:20:59.865723 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'ecc5a731-7c61-4ee0-a8c6-0647fd8435a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029BD6828E90>]}
+[0m02:20:59.916649 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'ecc5a731-7c61-4ee0-a8c6-0647fd8435a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029BD89C19D0>]}
+[0m02:20:59.931814 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:21:00.103373 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:21:00.163763 [debug] [MainThread]: Partial parsing enabled: 2 files deleted, 1 files added, 0 files changed.
+[0m02:21:00.164168 [debug] [MainThread]: Partial parsing: added file: proyecto_final://models\pokemon_final.sql
+[0m02:21:00.164373 [debug] [MainThread]: Partial parsing: deleted file: proyecto_final://models\test.sql
+[0m02:21:00.164545 [debug] [MainThread]: Partial parsing: deleted file: proyecto_final://models\final.sql
+[0m02:21:00.338630 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'ecc5a731-7c61-4ee0-a8c6-0647fd8435a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029B8033C850>]}
+[0m02:21:00.419979 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:21:00.421792 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:21:00.510431 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'ecc5a731-7c61-4ee0-a8c6-0647fd8435a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029B801E14F0>]}
+[0m02:21:00.510773 [info ] [MainThread]: Found 1 model, 1 sql operation, 474 macros
+[0m02:21:00.511308 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'ecc5a731-7c61-4ee0-a8c6-0647fd8435a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000029B803334D0>]}
+[0m02:21:00.512653 [info ] [MainThread]: 
+[0m02:21:00.513117 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:21:00.513468 [info ] [MainThread]: 
+[0m02:21:00.514117 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:21:00.515456 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db_main'
+[0m02:21:00.561809 [debug] [ThreadPool]: Using duckdb connection "list_my_db_main"
+[0m02:21:00.562115 [debug] [ThreadPool]: On list_my_db_main: BEGIN
+[0m02:21:00.562314 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:23:25.214169 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B95CD71010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B95DEE3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B95DEE3C50>]}
+
+
+============================== 02:23:25.219687 | 388868fe-19f9-4010-9315-96dd857014ee ==============================
+[0m02:23:25.219687 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:23:25.220480 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:23:25.390059 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '388868fe-19f9-4010-9315-96dd857014ee', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B95D218FC0>]}
+[0m02:23:25.444450 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '388868fe-19f9-4010-9315-96dd857014ee', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B95F37D9D0>]}
+[0m02:23:25.446165 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:23:25.610194 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:23:25.670738 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m02:23:25.671141 [debug] [MainThread]: Partial parsing: updated file: proyecto_final://models\pokemon_final.sql
+[0m02:23:25.839762 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '388868fe-19f9-4010-9315-96dd857014ee', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B90028C950>]}
+[0m02:23:25.922771 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:23:25.924456 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:23:25.937877 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '388868fe-19f9-4010-9315-96dd857014ee', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B95D74D9A0>]}
+[0m02:23:25.938206 [info ] [MainThread]: Found 1 model, 474 macros
+[0m02:23:25.938622 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '388868fe-19f9-4010-9315-96dd857014ee', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B900077770>]}
+[0m02:23:25.940364 [info ] [MainThread]: 
+[0m02:23:25.940976 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:23:25.941399 [info ] [MainThread]: 
+[0m02:23:25.941955 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:23:25.942930 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:23:25.993649 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:23:25.993970 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:23:25.994216 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:30:27.206297 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B197411010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B198583ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B198583C50>]}
+
+
+============================== 02:30:27.209596 | d5a2ccb2-a0d3-4be9-896a-53d003a7eb98 ==============================
+[0m02:30:27.209596 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:30:27.210121 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'invocation_command': 'dbt show --inline CREATE OR REPLACE TABLE my_db.main.pokemon_final_resultado AS SELECT p.id, p.name, d.year, d.value, d.country_name FROM my_db.main.pokemon p LEFT JOIN my_db.main.mis_datos_extra d ON (p.id + 2000) = CAST(d.year AS INTEGER)', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:30:27.383582 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd5a2ccb2-a0d3-4be9-896a-53d003a7eb98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B1978B8FC0>]}
+[0m02:30:27.432526 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd5a2ccb2-a0d3-4be9-896a-53d003a7eb98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B1999DDBF0>]}
+[0m02:30:27.448506 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:30:27.612498 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:30:27.673676 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m02:30:27.674075 [debug] [MainThread]: Partial parsing: updated file: proyecto_final://models\pokemon_final.sql
+[0m02:30:27.844741 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd5a2ccb2-a0d3-4be9-896a-53d003a7eb98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B180340850>]}
+[0m02:30:27.922602 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:30:27.924323 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:30:28.017351 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'd5a2ccb2-a0d3-4be9-896a-53d003a7eb98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B1801E14F0>]}
+[0m02:30:28.017714 [info ] [MainThread]: Found 1 model, 1 sql operation, 474 macros
+[0m02:30:28.018155 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'd5a2ccb2-a0d3-4be9-896a-53d003a7eb98', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B180333AF0>]}
+[0m02:30:28.019436 [info ] [MainThread]: 
+[0m02:30:28.019837 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:30:28.020189 [info ] [MainThread]: 
+[0m02:30:28.020887 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:30:28.021806 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db_main'
+[0m02:30:28.067252 [debug] [ThreadPool]: Using duckdb connection "list_my_db_main"
+[0m02:30:28.067563 [debug] [ThreadPool]: On list_my_db_main: BEGIN
+[0m02:30:28.067787 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:31:18.617038 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C32C41010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C33DB3ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C33DB3C50>]}
+
+
+============================== 02:31:18.620279 | 0fdab656-0556-4c72-870c-46d56e08c753 ==============================
+[0m02:31:18.620279 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:31:18.620787 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'invocation_command': 'dbt show', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:31:18.782872 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '0fdab656-0556-4c72-870c-46d56e08c753', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C330E8FC0>]}
+[0m02:31:18.833560 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '0fdab656-0556-4c72-870c-46d56e08c753', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C3522D9D0>]}
+[0m02:31:18.847794 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:31:19.017701 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:31:19.081390 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m02:31:19.081696 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m02:31:19.081869 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m02:31:19.099030 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '0fdab656-0556-4c72-870c-46d56e08c753', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C00340650>]}
+[0m02:31:19.135977 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:31:19.137655 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:31:19.137963 [error] [MainThread]: Encountered an error:
+Runtime Error
+  Either --select or --inline must be passed to show
+[0m02:31:19.138725 [debug] [MainThread]: Command `dbt show` failed at 02:31:19.138618 after 0.63 seconds
+[0m02:31:19.139057 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C35288C80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C001E1040>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015C33D8BE70>]}
+[0m02:31:19.139313 [debug] [MainThread]: Flushing usage events
+[0m02:31:20.141629 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:48:33.759827 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BFE3DF1010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BFE5F33ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BFE5F33C50>]}
+
+
+============================== 23:48:33.764871 | 02c57060-ec97-473d-b716-853e821018b3 ==============================
+[0m23:48:33.764871 [info ] [MainThread]: Running with dbt=1.11.7
+[0m23:48:33.765496 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt test --select pokemon_final', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m23:48:34.066217 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '02c57060-ec97-473d-b716-853e821018b3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BFE4298FC0>]}
+[0m23:48:34.117593 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '02c57060-ec97-473d-b716-853e821018b3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BFE64CD9D0>]}
+[0m23:48:34.119912 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m23:48:34.322444 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m23:48:34.419164 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m23:48:34.419599 [debug] [MainThread]: Partial parsing: added file: proyecto_final://models\schema.yml
+[0m23:48:34.572902 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test
+`dbt_expectations.expect_column_values_to_be_of_type` defined on 'pokemon_final'
+in package 'proyecto_final' (models\schema.yml). Arguments to generic tests
+should be nested under the `arguments` property.
+[0m23:48:34.573649 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '02c57060-ec97-473d-b716-853e821018b3', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF80291050>]}
+[0m23:48:34.673503 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '02c57060-ec97-473d-b716-853e821018b3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BFE6529C70>]}
+[0m23:48:34.727740 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m23:48:34.730584 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m23:48:34.775138 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '02c57060-ec97-473d-b716-853e821018b3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF80064750>]}
+[0m23:48:34.775499 [info ] [MainThread]: Found 1 model, 6 data tests, 474 macros
+[0m23:48:34.776354 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '02c57060-ec97-473d-b716-853e821018b3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001BF80688E20>]}
+[0m23:48:34.779757 [info ] [MainThread]: 
+[0m23:48:34.780468 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m23:48:34.780816 [info ] [MainThread]: 
+[0m23:48:34.781513 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m23:48:34.783077 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db_main'
+[0m23:48:34.895111 [debug] [ThreadPool]: Using duckdb connection "list_my_db_main"
+[0m23:48:34.895413 [debug] [ThreadPool]: On list_my_db_main: BEGIN
+[0m23:48:34.895611 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m23:51:22.099433 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EB3131010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EB5273ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EB5273B10>]}
+
+
+============================== 23:51:22.102495 | 24232137-b1c5-4166-9d58-7a1811bdab25 ==============================
+[0m23:51:22.102495 [info ] [MainThread]: Running with dbt=1.11.7
+[0m23:51:22.103130 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt test --select pokemon_final', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m23:51:22.279585 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '24232137-b1c5-4166-9d58-7a1811bdab25', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EB35D8E90>]}
+[0m23:51:22.337286 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '24232137-b1c5-4166-9d58-7a1811bdab25', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015EB577D9D0>]}
+[0m23:51:22.339094 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m23:51:22.557021 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m23:51:22.642063 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m23:51:22.642684 [debug] [MainThread]: Partial parsing: updated file: proyecto_final://models\schema.yml
+[0m23:51:23.005513 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '24232137-b1c5-4166-9d58-7a1811bdab25', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015E8028CE50>]}
+[0m23:51:23.054229 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m23:51:23.056060 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m23:51:23.081471 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '24232137-b1c5-4166-9d58-7a1811bdab25', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015E8073DF40>]}
+[0m23:51:23.081830 [info ] [MainThread]: Found 1 model, 6 data tests, 474 macros
+[0m23:51:23.082281 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '24232137-b1c5-4166-9d58-7a1811bdab25', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015E80753E70>]}
+[0m23:51:23.083775 [info ] [MainThread]: 
+[0m23:51:23.084364 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m23:51:23.085025 [info ] [MainThread]: 
+[0m23:51:23.085829 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m23:51:23.088764 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db_main'
+[0m23:51:23.136076 [debug] [ThreadPool]: Using duckdb connection "list_my_db_main"
+[0m23:51:23.136383 [debug] [ThreadPool]: On list_my_db_main: BEGIN
+[0m23:51:23.136578 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:08:12.797900 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3E742F770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3E8887ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3E88879D0>]}
+
+
+============================== 00:08:12.801079 | 11748584-2fbb-4a6a-aaf4-2c824dd23d09 ==============================
+[0m00:08:12.801079 [info ] [MainThread]: Running with dbt=1.11.7
+[0m00:08:12.801488 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt run', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m00:08:13.025195 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '11748584-2fbb-4a6a-aaf4-2c824dd23d09', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3E7B85A70>]}
+[0m00:08:13.087879 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '11748584-2fbb-4a6a-aaf4-2c824dd23d09', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3E8709BF0>]}
+[0m00:08:13.089520 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m00:08:13.256259 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m00:08:13.336117 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m00:08:13.336412 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m00:08:13.336611 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m00:08:13.361085 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '11748584-2fbb-4a6a-aaf4-2c824dd23d09', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3E993B150>]}
+[0m00:08:13.407498 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m00:08:13.409908 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m00:08:13.424552 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '11748584-2fbb-4a6a-aaf4-2c824dd23d09', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3800198B0>]}
+[0m00:08:13.424896 [info ] [MainThread]: Found 1 model, 6 data tests, 474 macros
+[0m00:08:13.425142 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '11748584-2fbb-4a6a-aaf4-2c824dd23d09', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E3805E6C10>]}
+[0m00:08:13.426759 [info ] [MainThread]: 
+[0m00:08:13.427102 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m00:08:13.427311 [info ] [MainThread]: 
+[0m00:08:13.427718 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m00:08:13.428598 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m00:08:13.528487 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m00:08:13.529009 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m00:08:13.529274 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:07:06.487257 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD68DE3770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD6A237ED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD6A2379D0>]}
+
+
+============================== 02:07:06.492753 | 010ab947-ef53-4cfd-8bbc-233a9ec96fb6 ==============================
+[0m02:07:06.492753 [info ] [MainThread]: Running with dbt=1.11.7
+[0m02:07:06.493212 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emwag\\.dbt', 'invocation_command': 'dbt run', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\emwag\\Desktop\\proyecto_final\\logs'}
+[0m02:07:06.803018 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '010ab947-ef53-4cfd-8bbc-233a9ec96fb6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD6954DA70>]}
+[0m02:07:06.867487 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '010ab947-ef53-4cfd-8bbc-233a9ec96fb6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD6A0BDBF0>]}
+[0m02:07:06.869852 [info ] [MainThread]: Registered adapter: duckdb=1.10.1
+[0m02:07:07.087496 [debug] [MainThread]: checksum: b80718358155fc17c3559352095564dd56ada1cc1a1c0ef2e62c857e71583775, vars: {}, profile: , target: , version: 1.11.7
+[0m02:07:07.206896 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m02:07:07.207220 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m02:07:07.207417 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m02:07:07.239149 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '010ab947-ef53-4cfd-8bbc-233a9ec96fb6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD6B2EB150>]}
+[0m02:07:07.292188 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\emwag\Desktop\proyecto_final\target\manifest.json
+[0m02:07:07.294757 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\emwag\Desktop\proyecto_final\target\semantic_manifest.json
+[0m02:07:07.314312 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '010ab947-ef53-4cfd-8bbc-233a9ec96fb6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD000198B0>]}
+[0m02:07:07.314725 [info ] [MainThread]: Found 1 model, 6 data tests, 474 macros
+[0m02:07:07.315000 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '010ab947-ef53-4cfd-8bbc-233a9ec96fb6', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001AD00556C10>]}
+[0m02:07:07.316275 [info ] [MainThread]: 
+[0m02:07:07.316544 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m02:07:07.316750 [info ] [MainThread]: 
+[0m02:07:07.317096 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m02:07:07.318042 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_my_db'
+[0m02:07:07.465015 [debug] [ThreadPool]: Using duckdb connection "list_my_db"
+[0m02:07:07.465822 [debug] [ThreadPool]: On list_my_db: /* {"app": "dbt", "dbt_version": "1.11.7", "profile_name": "tarea_pokemon", "target_name": "dev", "connection_name": "list_my_db"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where lower(catalog_name) = '"my_db"'
+    
+  
+  
+[0m02:07:07.466229 [debug] [ThreadPool]: Opening a new connection, currently in state init
